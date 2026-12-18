@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>دليل الأمراض | المعرفة الطبية</title>
+
+    <meta name="description"
+        content="دليل الأمراض موسوعة طبية عربية للتعرف على الأمراض وأسبابها وأعراضها وطرق تشخيصها والوقاية منها.">
+
+    <!-- الخط العربي Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- أيقونة الموقع -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <!-- ملفات التصميم -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ================================= -->
+    <!-- 1. Navbar: شريط التنقل الرئيسي -->
+    <!-- ================================= -->
+
+    <nav class="navbar">
+
+        <div class="container navbar-content">
+
+            <a href="#" class="brand" aria-label="الصفحة الرئيسية">
+
+                <span class="brand-icon">✚</span>
+
+                <span class="brand-name">دليل الأمراض</span>
+
+            </a>
+
+            <button class="theme-toggle" id="themeToggle"
+                aria-label="تبديل الوضع الليلي والنهاري">
+
+                <span id="themeIcon">◐</span>
+
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================================= -->
+    <!-- 2. Header: مقدمة الموقع والبحث -->
+    <!-- ================================= -->
+
+    <header class="hero">
+
+        <div class="container">
+
+            <div class="hero-content">
+
+                <span class="hero-label">الموسوعة الطبية العربية</span>
+
+                <h1>
+                    المعرفة الطبية تبدأ
+                    <span>بالمعلومة الصحيحة</span>
+                </h1>
+
+                <p>
+                    اكتشف معلومات عن الأمراض وأسبابها وأعراضها
+                    وطرق التشخيص والعلاج والوقاية.
+                </p>
+
+
+                <!-- مربع البحث -->
+
+                <div class="search-wrapper">
+
+                    <div class="search-box">
+
+                        <span class="search-icon">⌕</span>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="ابحث عن مرض..."
+                            autocomplete="off"
+                            aria-label="البحث عن الأمراض"
+                        >
+
+                        <button id="clearSearch" class="clear-search"
+                            aria-label="مسح البحث">
+                            ×
+                        </button>
+
+                    </div>
+
+                    <!-- نتائج البحث التلقائي -->
+
+                    <div class="search-results" id="searchResults"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================================= -->
+    <!-- 3. Medical Warning: التنبيه الطبي -->
+    <!-- ================================= -->
+
+    <section class="container warning-section">
+
+        <div class="medical-warning">
+
+            <span class="warning-icon">ⓘ</span>
+
+            <p>
+                <strong>تنبيه طبي:</strong>
+                المعلومات الموجودة في هذا الموقع للتثقيف والمعرفة العامة فقط،
+                ولا تُعد تشخيصاً أو بديلاً عن استشارة الطبيب.
+                لا تبدأ أو توقف أي علاج اعتماداً على محتوى الموقع وحده.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- 4. Main: المحتوى الرئيسي -->
+    <!-- ================================= -->
+
+    <main class="container main-content">
+
+
+        <!-- عنوان الأقسام -->
+
+        <section id="categoriesSection">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">تصفح الموسوعة</span>
+
+                    <h2>أقسام الأمراض</h2>
+
+                    <p>
+                        اختر القسم الذي تريد استكشاف الأمراض الموجودة بداخله.
+                    </p>
+                </div>
+
+                <div class="total-counter" id="totalDiseases">
+                    100 مرض
+                </div>
+
+            </div>
+
+
+            <!-- شبكة الأقسام -->
+
+            <div class="categories-grid" id="categoriesGrid">
+
+                <!-- JavaScript سيعرض الأقسام هنا -->
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- 5. Diseases: قائمة الأمراض -->
+        <!-- ================================= -->
+
+        <section id="diseasesSection" class="hidden">
+
+            <div class="section-heading diseases-heading">
+
+                <div>
+
+                    <button id="backToCategories" class="back-button">
+                        ← العودة إلى الأقسام
+                    </button>
+
+                    <h2 id="categoryTitle">الأمراض</h2>
+
+                    <p id="categoryDescription">
+                        استكشف الأمراض الموجودة في هذا القسم.
+                    </p>
+
+                </div>
+
+                <span id="categoryCounter" class="total-counter">
+                    0 أمراض
+                </span>
+
+            </div>
+
+
+            <!-- بطاقات الأمراض -->
+
+            <div class="diseases-grid" id="diseasesGrid">
+
+                <!-- JavaScript سيعرض الأمراض هنا -->
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- 6. Favorites: الأمراض المفضلة -->
+        <!-- ================================= -->
+
+        <section class="favorites-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">قائمتك الخاصة</span>
+
+                    <h2>الأمراض المفضلة</h2>
+
+                    <p>
+                        احتفظ بالأمراض التي تريد الرجوع إليها لاحقاً.
+                    </p>
+
+                </div>
+
+                <span class="total-counter" id="favoritesCounter">
+                    0
+                </span>
+
+            </div>
+
+            <div class="diseases-grid" id="favoritesGrid">
+
+                <!-- الأمراض المفضلة تظهر هنا -->
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ================================= -->
+    <!-- 7. Modal: نافذة تفاصيل المرض -->
+    <!-- ================================= -->
+
+    <div class="modal-overlay hidden" id="diseaseModal">
+
+        <div class="modal-content" role="dialog"
+            aria-modal="true" aria-labelledby="modalDiseaseName">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <span class="modal-label">الموسوعة الطبية</span>
+
+                    <h2 id="modalDiseaseName">اسم المرض</h2>
+
+                </div>
+
+                <button id="closeModal" class="close-modal"
+                    aria-label="إغلاق النافذة">
+                    ×
+                </button>
+
+            </div>
+
+
+            <!-- محتوى تفاصيل المرض -->
+
+            <div class="modal-body" id="modalBody">
+
+                <!-- JavaScript سيعرض التفاصيل هنا -->
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button id="modalBackButton" class="back-button">
+                    ← رجوع
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- 8. Footer: تذييل الموقع -->
+    <!-- ================================= -->
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+
+                <span class="brand-icon">✚</span>
+
+                <strong>دليل الأمراض</strong>
+
+            </div>
+
+            <p>
+                دليل الأمراض - المعرفة الطبية تبدأ بالمعلومة الصحيحة
+            </p>
+
+            <span class="footer-copy">
+                © جميع الحقوق محفوظة
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================================= -->
+    <!-- 9. JavaScript: ملفات تشغيل الموقع -->
+    <!-- ================================= -->
+
+    <!-- قاعدة بيانات الأمراض -->
+    <script src="diseases.js"></script>
+
+    <!-- وظائف الموقع -->
+    <script src="script.js"></script>
+
+</body>
+  
+</html>
